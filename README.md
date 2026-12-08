@@ -22,6 +22,7 @@ Everything runs in the browser. Answers are never sent to a server. The optional
 - `js/forms/`: one file per form, mapping answers to that PDF's fields or positions
 - `js/main.js`: collects answers, fills the PDF with [pdf-lib](https://pdf-lib.js.org/) and downloads it
 - `vendor/pdf-lib.min.js`: pdf-lib 1.17.1 (MIT licence)
+- `vendor/fonts/`: Space Grotesk, Inter and IBM Plex Mono, self-hosted so no visitor data goes to a font service (SIL Open Font License)
 
 ## Run it locally
 

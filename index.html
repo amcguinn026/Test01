@@ -7,30 +7,86 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header>
-    <h1>Moving to Spain: form filler</h1>
-    <p class="tagline">Answer one set of questions in English. At the end, download the official Spanish forms already filled in, ready to print and sign.</p>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">ES</span> Spain form filler</a>
+      <nav aria-label="Main">
+        <a href="#forms">The forms</a>
+        <a href="#how">How it works</a>
+        <a href="#bring">What to bring</a>
+      </nav>
+      <a class="btn btn-green btn-small" href="#questions">Start</a>
+    </div>
   </header>
 
-  <main>
-    <section class="notice">
-      <p><strong>Your answers never leave your device.</strong> The forms are filled in inside your browser; nothing is sent to any server.</p>
-      <p>This is an unofficial helper, not a government website. Check every form before you hand it in, and sign it by hand.</p>
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Free · Unofficial · Runs in your browser</p>
+        <h1>Spanish paperwork, <span class="light">filled in for you.</span></h1>
+        <p class="lead">Answer one set of questions in English. At the end, download the official Spanish forms for your NIE, your Madrid town hall registration and your Social Security number, already filled in and ready to print and sign.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#questions">Start the questionnaire</a>
+          <a class="btn btn-outline-light" href="#forms">See the forms</a>
+        </div>
+        <ul class="hero-facts">
+          <li><span class="fact-label">Privacy</span>Your answers never leave your device</li>
+          <li><span class="fact-label">Cost</span>Free, no account needed</li>
+        </ul>
+      </div>
+
+      <div class="hero-cards" id="forms">
+        <article class="form-card">
+          <p class="eyebrow">NIE number · EX-15</p>
+          <h3>Foreigner's ID number</h3>
+          <ul class="chips"><li>Passport</li><li>Reason</li><li>Comisaría</li></ul>
+          <p class="card-note">Número de Identidad de Extranjero: you need it for almost everything in Spain.</p>
+        </article>
+        <article class="form-card">
+          <p class="eyebrow">Madrid · Hoja padronal</p>
+          <h3>Town hall registration</h3>
+          <ul class="chips"><li>Address</li><li>Rental contract</li><li>Empadronamiento</li></ul>
+          <p class="card-note">Registers you as living at your address with the Ayuntamiento de Madrid.</p>
+        </article>
+        <article class="form-card">
+          <p class="eyebrow">Social Security · TA.1</p>
+          <h3>Social Security number</h3>
+          <ul class="chips"><li>NUSS</li><li>First job</li><li>Healthcare</li></ul>
+          <p class="card-note">Número de la Seguridad Social: needed to work and to use public healthcare.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="section" id="how">
+      <p class="eyebrow eyebrow-rule">01 · How it works</p>
+      <h2>Three steps, <span class="light">one set of answers</span></h2>
+      <div class="columns">
+        <div class="column">
+          <p class="eyebrow">Answer</p>
+          <p>Fill in the questionnaire below in English. The Spanish term for each question is shown underneath.</p>
+        </div>
+        <div class="column">
+          <p class="eyebrow">Download</p>
+          <p>Get each form on its own, or all three in one PDF, filled in with your answers in capital letters.</p>
+        </div>
+        <div class="column">
+          <p class="eyebrow">Sign &amp; submit</p>
+          <p>Check every form, sign it by hand and take it to your appointment with the documents listed below.</p>
+        </div>
+      </div>
+      <p class="notice"><strong>Your answers never leave your device.</strong> The forms are filled in inside your browser; nothing is sent to any server. This is an unofficial helper, not a government website.</p>
     </section>
 
-    <section class="card">
-      <h2>The forms</h2>
-      <ul class="form-list">
-        <li><strong>EX-15</strong>: your NIE number (Número de Identidad de Extranjero), your foreigner's ID number in Spain.</li>
-        <li><strong>Hoja padronal</strong>: registering your address with Madrid's town hall (empadronamiento).</li>
-        <li><strong>TA.1</strong>: your Social Security number (número de la Seguridad Social).</li>
-      </ul>
+    <section class="section" id="questions">
+      <p class="eyebrow eyebrow-rule">02 · Questionnaire</p>
+      <h2>Your details <span class="light">in English</span></h2>
       <p class="hint">Questions marked * are required. Words in <em>italics</em> are the Spanish terms printed on the forms.</p>
-    </section>
 
     <form id="details" novalidate>
       <fieldset class="card">
-        <legend>1. About you</legend>
+        <legend><span class="step">Step 1 of 8</span>About you</legend>
         <div class="grid">
           <label>First name(s) * <small>Nombre</small>
             <input name="firstName" required autocomplete="given-name"></label>
@@ -90,7 +146,7 @@
       </fieldset>
 
       <fieldset class="card">
-        <legend>2. Your documents</legend>
+        <legend><span class="step">Step 2 of 8</span>Your documents</legend>
         <div class="grid">
           <label>Are you an EU, EEA or Swiss citizen? *
             <select name="euCitizen" required>
@@ -113,7 +169,7 @@
       </fieldset>
 
       <fieldset class="card">
-        <legend>3. Your address in Spain</legend>
+        <legend><span class="step">Step 3 of 8</span>Your address in Spain</legend>
         <div class="grid">
           <label>Street type * <small>Tipo de vía</small>
             <select name="streetType" required>
@@ -153,7 +209,7 @@
       </fieldset>
 
       <fieldset class="card">
-        <legend>4. Where you're moving from</legend>
+        <legend><span class="step">Step 4 of 8</span>Where you're moving from</legend>
         <div class="grid">
           <label>Country you're moving from * <small>País de procedencia</small>
             <input name="fromCountry" required></label>
@@ -165,7 +221,7 @@
       </fieldset>
 
       <fieldset class="card">
-        <legend>5. Contact details</legend>
+        <legend><span class="step">Step 5 of 8</span>Contact details</legend>
         <div class="grid">
           <label>Email <small>Correo electrónico</small>
             <input name="email" type="email" autocomplete="email"></label>
@@ -177,9 +233,9 @@
       </fieldset>
 
       <fieldset class="card">
-        <legend>6. NIE application (EX-15)</legend>
+        <legend><span class="step">Step 6 of 8</span>NIE application (EX-15)</legend>
         <div class="grid">
-          <label>Main reason you need the NIE * <small>Motivos</small>
+          <label class="wide">Main reason you need the NIE * <small>Motivos</small>
             <select name="exReason" required>
               <option value="">Choose…</option>
               <option value="economic">Economic: buying property, a car, opening a bank account… (económicos)</option>
@@ -189,13 +245,13 @@
             </select></label>
           <label class="wide">Explain briefly <small>Especificar, e.g. “CONTRATO DE TRABAJO” or “COMPRA DE VIVIENDA”</small>
             <input name="exReasonDetail"></label>
-          <label>Where you'll hand it in * <small>Lugar de presentación</small>
+          <label class="wide">Where you'll hand it in * <small>Lugar de presentación</small>
             <select name="exPlace" required>
               <option value="police">Police station (comisaría de policía)</option>
               <option value="office">Immigration office (oficina de extranjería)</option>
               <option value="consulate">Spanish consulate abroad (oficina consular)</option>
             </select></label>
-          <label>Your situation in Spain * <small>Situación en España</small>
+          <label class="wide">Your situation in Spain * <small>Situación en España</small>
             <select name="exSituation" required>
               <option value="residence">Living here, or planning to (residencia)</option>
               <option value="stay">Short stay of less than 90 days (estancia)</option>
@@ -206,7 +262,7 @@
       </fieldset>
 
       <fieldset class="card">
-        <legend>7. Registering your address (hoja padronal, Madrid)</legend>
+        <legend><span class="step">Step 7 of 8</span>Registering your address (hoja padronal, Madrid)</legend>
         <div class="grid">
           <label>Proof that you live at the address * <small>Documento acreditativo uso de la vivienda</small>
             <select name="housing" required>
@@ -224,7 +280,7 @@
       </fieldset>
 
       <fieldset class="card">
-        <legend>8. Social Security (TA.1)</legend>
+        <legend><span class="step">Step 8 of 8</span>Social Security (TA.1)</legend>
         <p class="hint">Not sure? If you're about to start your first job in Spain, choose “Registration”. If you just need the number for now, choose “Number only”.</p>
         <div class="choices">
           <label class="choice"><input type="radio" name="ta1Request" value="1" checked>
@@ -241,52 +297,79 @@
         <p class="hint">On the TA.1, a passport is only accepted from EU, EEA and Swiss citizens. Everyone else needs their NIE first.</p>
       </fieldset>
 
-      <section class="card actions">
+      <section class="card actions" id="download">
+        <p class="eyebrow">Last step</p>
         <h2>Download your forms</h2>
         <p id="status" role="status" aria-live="polite"></p>
         <div class="buttons">
-          <button type="button" data-form="ex15">EX-15 (NIE)</button>
-          <button type="button" data-form="padron">Hoja padronal (Madrid)</button>
-          <button type="button" data-form="ta1">TA.1 (Social Security)</button>
+          <button type="button" class="btn btn-green" data-form="ex15">EX-15 (NIE)</button>
+          <button type="button" class="btn btn-green" data-form="padron">Hoja padronal (Madrid)</button>
+          <button type="button" class="btn btn-green" data-form="ta1">TA.1 (Social Security)</button>
         </div>
         <div class="buttons">
-          <button type="button" id="download-all">All three in one PDF</button>
+          <button type="button" class="btn btn-gold" id="download-all">All three in one PDF</button>
         </div>
         <div class="buttons secondary">
-          <button type="button" id="save" class="ghost">Save answers on this device</button>
-          <button type="button" id="clear" class="ghost">Clear all answers</button>
+          <button type="button" id="save" class="btn btn-ghost">Save answers on this device</button>
+          <button type="button" id="clear" class="btn btn-ghost">Clear all answers</button>
         </div>
         <p class="hint">“Save” keeps your answers in this browser only. Don't use it on a shared computer.</p>
       </section>
     </form>
+    </section>
 
-    <section class="card">
-      <h2>What to bring</h2>
-      <h3>NIE (EX-15)</h3>
+    <section class="section" id="bring">
+      <p class="eyebrow eyebrow-rule">03 · What to bring</p>
+      <h2>Your appointments, <span class="light">prepared</span></h2>
+      <div class="columns bring">
+        <div class="column card">
+          <h3>NIE (EX-15)</h3>
       <ul>
         <li>The EX-15, printed twice (original and copy), signed by hand</li>
         <li>Your passport, plus a copy</li>
         <li>Proof of why you need the NIE, e.g. a job offer or purchase agreement</li>
         <li>Proof you paid the fee, form <em>790 código 012</em></li>
       </ul>
-      <h3>Registration with Madrid's town hall (hoja padronal)</h3>
+        </div>
+        <div class="column card">
+          <h3>Registration with Madrid's town hall (hoja padronal)</h3>
       <ul>
         <li>The hoja padronal, signed by hand</li>
         <li>Your passport, NIE or TIE</li>
         <li>Your rental contract or deed, or the owner's signed permission plus a copy of their ID</li>
       </ul>
       <p class="hint">Book an appointment with an <em>Oficina de Atención a la Ciudadanía – Línea Madrid</em> (phone 010).</p>
-      <h3>Social Security (TA.1)</h3>
+        </div>
+        <div class="column card">
+          <h3>Social Security (TA.1)</h3>
       <ul>
         <li>The TA.1, signed by hand</li>
         <li>Your passport, or your NIE certificate or TIE, plus a copy</li>
       </ul>
       <p class="hint">Hand it in at a <em>Tesorería General de la Seguridad Social</em> office, by appointment, or online through <em>Import@ss</em>.</p>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p>&copy; <span id="year"></span> Test01. The official forms are published free of charge by the Spanish Ministry of Inclusion, the Tesorería General de la Seguridad Social and the Ayuntamiento de Madrid. This site is not affiliated with any of them.</p>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="brand"><span class="brand-mark" aria-hidden="true">ES</span> Spain form filler</p>
+        <p class="footer-note">An unofficial, free helper. The official forms are published free of charge by the Spanish Ministry of Inclusion, the Tesorería General de la Seguridad Social and the Ayuntamiento de Madrid. This site is not affiliated with any of them.</p>
+      </div>
+      <div>
+        <p class="eyebrow">Forms</p>
+        <ul class="footer-links">
+          <li>EX-15 · NIE number</li>
+          <li>Hoja padronal · Madrid</li>
+          <li>TA.1 · Social Security</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>&copy; <span id="year"></span> Test01</p>
+    </div>
   </footer>
 
   <script src="vendor/pdf-lib.min.js"></script>
