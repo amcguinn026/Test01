@@ -428,6 +428,56 @@ a:focus-visible {
   font-size: 0.9rem;
 }
 
+/* ---------- Where to start ---------- */
+
+.guide {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  counter-reset: guide;
+}
+
+@media (max-width: 60rem) {
+  .guide {
+    grid-template-columns: 1fr;
+  }
+}
+
+.guide > li {
+  position: relative;
+  border-top: 4px solid var(--primary);
+}
+
+.guide h3 {
+  margin-top: 0.25rem;
+}
+
+.guide-todo {
+  padding-left: 1.2rem;
+  margin: 1rem 0 0;
+}
+
+.guide-todo li {
+  margin-bottom: 0.6rem;
+  font-size: 0.95rem;
+}
+
+.guide-todo li::marker {
+  color: var(--accent-strong);
+  font-family: var(--font-mono);
+}
+
+.guide-note {
+  margin: 1rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
 /* ---------- Questionnaire ---------- */
 
 form {

@@ -109,3 +109,23 @@ test("saves answers in the browser and loads them again", async ({ page }) => {
   await expect(page.locator(".progress-count")).toHaveText(`Step 1 of ${STEPS}`);
   await expect(page.locator('[name="firstName"]')).toHaveValue("");
 });
+
+test("explains where to start, with official links that open in a new tab", async ({ page }) => {
+  const steps = page.locator("#start .guide > li");
+  await expect(steps).toHaveCount(3);
+  await expect(steps.nth(0)).toContainText("NIE");
+  await expect(steps.nth(1)).toContainText("Padrón");
+  await expect(steps.nth(2)).toContainText("Social Security");
+  const hosts = await page.locator("#start a").evaluateAll((links) =>
+    links.map((a) => [new URL(a.href).hostname, a.target, a.rel]));
+  expect(hosts.map(([h]) => h)).toEqual([
+    "icp.administracionelectronica.gob.es",
+    "sede.policia.gob.es",
+    "www.madrid.es",
+    "portal.seg-social.gob.es",
+  ]);
+  for (const [, target, rel] of hosts) {
+    expect(target).toBe("_blank");
+    expect(rel).toContain("noopener");
+  }
+});
