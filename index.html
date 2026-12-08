@@ -3,27 +3,192 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Test01</title>
+  <title>Moving to Spain: form filler</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header>
-    <h1>Test01</h1>
-    <p class="tagline">A starter web page.</p>
+    <h1>Moving to Spain: form filler</h1>
+    <p class="tagline">Answer the questions once and download the official Spanish forms already filled in, ready to print and sign.</p>
   </header>
 
   <main>
+    <section class="notice">
+      <p><strong>Your answers never leave your device.</strong> Everything is filled in inside your browser; nothing is sent to any server.</p>
+      <p>This is an unofficial helper, not a government website. Check every filled form before you submit it, and sign it by hand.</p>
+    </section>
+
     <section class="card">
-      <h2>Hello!</h2>
-      <p>Edit <code>index.html</code>, <code>css/style.css</code> and <code>js/main.js</code> to make this page your own.</p>
-      <button id="counter-btn" type="button">Clicked 0 times</button>
+      <h2>Forms</h2>
+      <ul class="form-list">
+        <li>
+          <strong>TA.1</strong>: Social Security number (número de la Seguridad Social)
+          <span class="badge ok">Ready</span>
+        </li>
+        <li>
+          <strong>EX-15</strong>: NIE number (Número de Identidad de Extranjero)
+          <span class="badge soon">Coming soon</span>
+        </li>
+        <li>
+          <strong>Hoja padronal</strong>: Madrid town hall registration (empadronamiento)
+          <span class="badge soon">Coming soon</span>
+        </li>
+      </ul>
+    </section>
+
+    <form id="details" novalidate>
+      <fieldset class="card">
+        <legend>1. About you</legend>
+        <div class="grid">
+          <label>First name(s) <small>Nombre</small>
+            <input name="firstName" required autocomplete="given-name"></label>
+          <label>First surname <small>Primer apellido</small>
+            <input name="surname1" required autocomplete="family-name"></label>
+          <label>Second surname, if any <small>Segundo apellido</small>
+            <input name="surname2"></label>
+          <label>Sex <small>Sexo</small>
+            <select name="sex" required>
+              <option value="">Choose…</option>
+              <option value="H">Male (H, hombre)</option>
+              <option value="M">Female (M, mujer)</option>
+            </select></label>
+          <label>Date of birth <small>Fecha de nacimiento</small>
+            <input name="birthDate" type="date" required autocomplete="bday"></label>
+          <label>Nationality <small>Nacionalidad</small>
+            <input name="nationality" required placeholder="e.g. IRLANDA"></label>
+          <label>Town or city of birth <small>Lugar de nacimiento</small>
+            <input name="birthPlace" required></label>
+          <label>Province or region of birth <small>Provincia de nacimiento</small>
+            <input name="birthProvince"></label>
+          <label>Country of birth <small>País de nacimiento</small>
+            <input name="birthCountry" required></label>
+          <label>Father's (or parent A's) first name <small>Nombre del padre / progenitor A</small>
+            <input name="parentA"></label>
+          <label>Mother's (or parent B's) first name <small>Nombre de la madre / progenitor B</small>
+            <input name="parentB"></label>
+          <label>Maiden surname <small>Apellido de soltera, EU nationals only</small>
+            <input name="maidenName"></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend>2. Your identity document</legend>
+        <div class="grid">
+          <label>Document type <small>Tipo de documento</small>
+            <select name="docType" required>
+              <option value="">Choose…</option>
+              <option value="passport">Passport (pasaporte)</option>
+              <option value="nie">Foreigner's card / NIE (tarjeta de extranjero)</option>
+              <option value="dni">Spanish ID card (DNI)</option>
+            </select></label>
+          <label>Document number <small>Nº de documento</small>
+            <input name="docNumber" required></label>
+          <label>NIE number, if you already have one <small>NIE</small>
+            <input name="nie" placeholder="e.g. X1234567L"></label>
+        </div>
+        <p class="hint">On the TA.1, a passport is only accepted for EU/EEA/Swiss citizens, who must then get their NIE within 3 months.</p>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend>3. Your address in Spain</legend>
+        <div class="grid">
+          <label>Street type <small>Tipo de vía</small>
+            <select name="streetType">
+              <option value="CALLE">Calle (street)</option>
+              <option value="AVENIDA">Avenida (avenue)</option>
+              <option value="PLAZA">Plaza (square)</option>
+              <option value="PASEO">Paseo</option>
+              <option value="CAMINO">Camino</option>
+              <option value="RONDA">Ronda</option>
+              <option value="TRAVESIA">Travesía</option>
+              <option value="GLORIETA">Glorieta</option>
+              <option value="CARRETERA">Carretera</option>
+            </select></label>
+          <label class="wide">Street name, in full <small>Nombre de la vía</small>
+            <input name="streetName" required autocomplete="address-line1"></label>
+          <label>Number <small>Número</small>
+            <input name="number" maxlength="3" required></label>
+          <label>Bis <small>e.g. B</small>
+            <input name="bis" maxlength="3"></label>
+          <label>Block <small>Bloque</small>
+            <input name="block" maxlength="3"></label>
+          <label>Staircase <small>Escalera</small>
+            <input name="stair" maxlength="3"></label>
+          <label>Floor <small>Piso</small>
+            <input name="floor" maxlength="3" placeholder="e.g. 3"></label>
+          <label>Door <small>Puerta</small>
+            <input name="door" maxlength="3" placeholder="e.g. B or IZQ"></label>
+          <label>Postcode <small>Código postal</small>
+            <input name="postcode" maxlength="5" pattern="[0-9]{5}" required autocomplete="postal-code"></label>
+          <label>Town / municipality <small>Municipio</small>
+            <input name="municipality" required value="MADRID"></label>
+          <label>Province <small>Provincia</small>
+            <input name="province" required value="MADRID"></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend>4. Contact details</legend>
+        <div class="grid">
+          <label>Email <small>Correo electrónico</small>
+            <input name="email" type="email" autocomplete="email"></label>
+          <label>Spanish mobile number <small>Teléfono móvil, 9 digits</small>
+            <input name="phone" maxlength="9" pattern="[0-9]{9}" autocomplete="tel-national"></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend>5. Social Security (TA.1)</legend>
+        <p class="hint">Not sure? If you have a job offer and are about to start your first job in Spain, choose “Registration”. If you just need the number for now, choose “Number only”.</p>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="ta1Request" value="1" checked>
+            Number only <small>Asignación de número de Seguridad Social</small></label>
+          <label class="choice"><input type="radio" name="ta1Request" value="0">
+            Registration <small>Afiliación a la Seguridad Social</small></label>
+        </div>
+        <label class="choice"><input type="checkbox" name="ta1Info">
+          Send me Social Security information messages <small>Acepto envío de comunicaciones informativas</small></label>
+        <div class="grid">
+          <label>Degree of disability, if any <small>Grado de discapacidad</small>
+            <input name="disability" placeholder="e.g. 33%"></label>
+          <label>Where you will sign <small>Lugar de firma</small>
+            <input name="signPlace" value="MADRID"></label>
+        </div>
+      </fieldset>
+
+      <section class="card actions">
+        <h2>Download your forms</h2>
+        <p id="status" role="status" aria-live="polite"></p>
+        <div class="buttons">
+          <button type="button" id="download-ta1">Download filled TA.1</button>
+          <button type="button" disabled title="Coming soon">EX-15 (coming soon)</button>
+          <button type="button" disabled title="Coming soon">Hoja padronal (coming soon)</button>
+        </div>
+        <div class="buttons secondary">
+          <button type="button" id="save" class="ghost">Save answers on this device</button>
+          <button type="button" id="clear" class="ghost">Clear all answers</button>
+        </div>
+        <p class="hint">“Save” keeps your answers in this browser only. Don't use it on a shared computer.</p>
+      </section>
+    </form>
+
+    <section class="card">
+      <h2>What to bring with the TA.1</h2>
+      <ul>
+        <li>The printed TA.1, signed by hand</li>
+        <li>Your passport or foreigner's card (TIE), plus a copy</li>
+        <li>Your NIE certificate, if you have one</li>
+      </ul>
+      <p>Hand it in at a <em>Tesorería General de la Seguridad Social</em> office, by appointment, or online through the Social Security's <em>Import@ss</em> portal.</p>
     </section>
   </main>
 
   <footer>
-    <p>&copy; <span id="year"></span> Test01</p>
+    <p>&copy; <span id="year"></span> Test01. Official TA.1 form published free of charge by the Tesorería General de la Seguridad Social. Not affiliated with the Spanish government.</p>
   </footer>
 
+  <script src="vendor/pdf-lib.min.js"></script>
+  <script src="js/forms/ta1.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
