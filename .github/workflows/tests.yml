@@ -18,7 +18,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - name: Install the test browser
+        run: npx playwright install --with-deps chromium
+        timeout-minutes: 8
       - run: npm test
       - name: Keep screenshots of any failures
         if: failure()
