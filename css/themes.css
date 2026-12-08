@@ -1,0 +1,298 @@
+/* Colour and font themes. The default (Forest) applies unless <html> has a
+   data-theme attribute. Every colour and font in style.css comes from here. */
+
+:root,
+[data-theme="forest"] {
+  --bg: #f5f0e8;
+  --card: #faf8f4;
+  --field: #ffffff;
+  --chip: #efe8dc;
+  --line: #d4d1ca;
+  --ink: #1a1a18;
+  --muted: #6b6560;
+  --primary: #355c49;
+  --on-primary: #ffffff;
+  --accent: #c9a06a;
+  --on-accent: #1a1a18;
+  --accent-strong: #81622d;
+  --dark: #16241e;
+  --dark-2: #1f3a2f;
+  --dark-glow: #3a4a3e;
+  --on-dark: #f5f0e8;
+  --hero-card: #f5f0e8;
+  --error: #b42318;
+
+  --font-head: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --head-weight: 600;
+  --light-weight: 400;
+  --head-tracking: -0.02em;
+}
+
+/* Terracotta rooftops and deep navy, with a soft serif */
+[data-theme="mediterraneo"] {
+  --bg: #f7efe6;
+  --card: #fdf9f4;
+  --field: #ffffff;
+  --chip: #f1e1d2;
+  --line: #e0cfbf;
+  --ink: #2a1d17;
+  --muted: #7a6458;
+  --primary: #c4553a;
+  --on-primary: #ffffff;
+  --accent: #e8a87c;
+  --on-accent: #2a1d17;
+  --accent-strong: #b0442a;
+  --dark: #1b2838;
+  --dark-2: #253a52;
+  --dark-glow: #3c5671;
+  --on-dark: #f7efe6;
+  --hero-card: #fdf9f4;
+  --error: #b42318;
+
+  --font-head: "Fraunces", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+  --head-weight: 600;
+  --light-weight: 400;
+  --head-tracking: -0.015em;
+}
+
+/* Blue-and-white tiles with a sunflower accent */
+[data-theme="azulejo"] {
+  --bg: #f3f6fb;
+  --card: #ffffff;
+  --field: #ffffff;
+  --chip: #e3ebf7;
+  --line: #cdd8e8;
+  --ink: #0e1f3d;
+  --muted: #5a6a85;
+  --primary: #1f4fa3;
+  --on-primary: #ffffff;
+  --accent: #f2b632;
+  --on-accent: #0e1f3d;
+  --accent-strong: #1f4fa3;
+  --dark: #0c2350;
+  --dark-2: #163a7a;
+  --dark-glow: #2f5fae;
+  --on-dark: #f3f6fb;
+  --hero-card: #ffffff;
+  --error: #b42318;
+
+  --font-head: "DM Serif Display", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+  --head-weight: 400;
+  --light-weight: 400;
+  --head-tracking: -0.01em;
+}
+
+/* Bold charcoal and saffron, chunky grotesque headings */
+[data-theme="azafran"] {
+  --bg: #fbf6ea;
+  --card: #fffdf7;
+  --field: #ffffff;
+  --chip: #f4ead0;
+  --line: #e3d8bd;
+  --ink: #1c1c1c;
+  --muted: #6e675a;
+  --primary: #1c1c1c;
+  --on-primary: #fbf6ea;
+  --accent: #f2b632;
+  --on-accent: #1c1c1c;
+  --accent-strong: #a06d00;
+  --dark: #1c1c1c;
+  --dark-2: #2c2a26;
+  --dark-glow: #4a4232;
+  --on-dark: #fbf6ea;
+  --hero-card: #fffdf7;
+  --error: #b42318;
+
+  --font-head: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --head-weight: 700;
+  --light-weight: 400;
+  --head-tracking: -0.03em;
+}
+
+/* Dark mode: night-time navy with a coral accent */
+[data-theme="medianoche"] {
+  --bg: #0f1420;
+  --card: #171e2e;
+  --field: #0f1420;
+  --chip: #232c40;
+  --line: #2e3850;
+  --ink: #e8ecf4;
+  --muted: #98a2b8;
+  --primary: #ff7a59;
+  --on-primary: #1a0e09;
+  --accent: #ff7a59;
+  --on-accent: #1a0e09;
+  --accent-strong: #ff9a80;
+  --dark: #0a0e17;
+  --dark-2: #141c30;
+  --dark-glow: #2a3456;
+  --on-dark: #e8ecf4;
+  --hero-card: #171e2e;
+  --error: #ff6b5e;
+
+  --font-head: "Sora", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --head-weight: 600;
+  --light-weight: 400;
+  --head-tracking: -0.025em;
+}
+
+/* Olive groves and parchment, with an elegant editorial serif */
+[data-theme="olivo"] {
+  --bg: #f3f1ea;
+  --card: #fbfaf6;
+  --field: #ffffff;
+  --chip: #e8e6d8;
+  --line: #d6d3c4;
+  --ink: #23251d;
+  --muted: #6d6e60;
+  --primary: #4b5a2f;
+  --on-primary: #ffffff;
+  --accent: #b5893b;
+  --on-accent: #ffffff;
+  --accent-strong: #8a6624;
+  --dark: #2e3620;
+  --dark-2: #3f4a2b;
+  --dark-glow: #5d6b40;
+  --on-dark: #f3f1ea;
+  --hero-card: #fbfaf6;
+  --error: #b42318;
+
+  --font-head: "Instrument Serif", Georgia, serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --head-weight: 400;
+  --light-weight: 400;
+  --head-tracking: -0.01em;
+}
+
+/* ---------- Theme switcher (preview) ---------- */
+
+.theme-picker {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 20;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  padding: 0.75rem;
+  width: 15.5rem;
+  font-family: var(--font-body);
+}
+
+.theme-picker > p {
+  font: 500 0.68rem var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+  margin: 0 0 0.5rem;
+}
+
+.theme-picker ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.theme-picker button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font: 500 0.85rem var(--font-body);
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0.35rem 0.5rem;
+  cursor: pointer;
+  text-align: left;
+}
+
+.theme-picker button:hover {
+  background: var(--chip);
+}
+
+.theme-picker button[aria-pressed="true"] {
+  border-color: var(--primary);
+}
+
+.theme-picker .swatches {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.theme-picker .swatches span {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  margin-left: -0.25rem;
+}
+
+.theme-picker .swatches span:first-child {
+  margin-left: 0;
+}
+
+.theme-picker small {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.theme-picker.collapsed {
+  width: auto;
+  padding: 0.35rem;
+  border-radius: 999px;
+}
+
+.theme-picker.collapsed ul {
+  display: none;
+}
+
+.theme-picker .toggle {
+  justify-content: center;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  background: var(--primary);
+  color: var(--on-primary);
+  margin-bottom: 0.5rem;
+}
+
+.theme-picker .toggle:hover {
+  background: color-mix(in srgb, var(--primary) 85%, black);
+}
+
+.theme-picker.collapsed .toggle {
+  margin-bottom: 0;
+}
+
+.theme-picker .toggle::before {
+  content: "";
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) 0 33%, var(--bg) 0 66%, var(--dark) 0);
+  border: 1px solid color-mix(in srgb, var(--on-primary) 50%, transparent);
+}
+
+/* The logo square needs contrast on the dark header */
+[data-theme="medianoche"] .brand-mark {
+  background: var(--primary);
+  color: var(--on-primary);
+}
