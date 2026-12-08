@@ -1,0 +1,12 @@
+{
+  "name": "mudando",
+  "private": true,
+  "description": "Mudando: fills the Spanish forms for moving to Madrid, in the browser.",
+  "scripts": {
+    "test": "playwright test",
+    "serve": "python3 -m http.server 8765"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
