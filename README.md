@@ -1,4 +1,6 @@
-# Moving to Spain: form filler
+# Mudando
+
+Spanish forms for your move, filled in for you.
 
 A website that fills in the official Spanish administrative forms for people moving to Spain. You answer one set of questions in English, and the site downloads the official PDFs already filled in, one by one or all together in a single PDF, ready to print and sign.
 
@@ -22,7 +24,8 @@ Everything runs in the browser. Answers are never sent to a server. The optional
 - `js/forms/`: one file per form, mapping answers to that PDF's fields or positions
 - `js/main.js`: collects answers, fills the PDF with [pdf-lib](https://pdf-lib.js.org/) and downloads it
 - `vendor/pdf-lib.min.js`: pdf-lib 1.17.1 (MIT licence)
-- `vendor/fonts/`: Space Grotesk, Inter and IBM Plex Mono, self-hosted so no visitor data goes to a font service (SIL Open Font License)
+- `vendor/fonts/`: Fraunces, DM Sans and DM Mono, self-hosted so no visitor data goes to a font service (SIL Open Font License)
+- `css/themes.css`: the site's colours and fonts, in one place
 
 ## Run it locally
 
