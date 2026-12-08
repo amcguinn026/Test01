@@ -7,28 +7,28 @@ window.FORMS = window.FORMS || {};
 
 window.FORMS.ta1 = {
   file: "forms/ta1.pdf",
-  downloadName: "TA1-filled.pdf",
+  downloadName: "TA1-Social-Security-filled.pdf",
+  title: "TA.1 (Social Security)",
 
-  fill(form, d) {
+  fill(pdf, d) {
+    const form = pdf.getForm();
     const text = (name, value) => {
       if (value) form.getTextField(name).setText(value);
     };
     const check = (name) => form.getCheckBox(name).check();
 
-    // 1.1 / 1.2 Name and sex
+    // 1.1 / 1.2 Name and sex (H or M only)
     text("Texto1", d.surname1);            // Primer apellido
     text("Texto2", d.surname2);            // Segundo apellido
     text("Texto3", d.firstName);           // Nombre
-    text("Texto4", d.sex);                 // Sexo: H or M
+    if (d.sex === "H" || d.sex === "M") text("Texto4", d.sex);
 
-    // 1.3 Document type, 1.4 document number
-    const docBox = {
-      dni: "Casilla de verificación5",
-      nie: "Casilla de verificación6",
-      passport: "Casilla de verificación7",
-    }[d.docType];
-    if (docBox) check(docBox);
-    text("Texto8", d.docNumber);
+    // 1.3 / 1.4 Identity document. With an NIE, the foreigner's card box is
+    // ticked and the NIE given; otherwise the passport (EU/EEA/Swiss only).
+    const useNie = Boolean(d.nie);
+    check(useNie ? "Casilla de verificación6" : "Casilla de verificación7");
+    const docNumber = useNie ? d.nie : d.passportNumber;
+    text("Texto8", docNumber);
 
     // Birth date, parents, place of birth
     if (d.birthDate) {
@@ -37,8 +37,8 @@ window.FORMS.ta1 = {
       text("Texto11", month);
       text("Texto12", year);
     }
-    text("Texto13", d.parentA);            // Progenitor/a A
-    text("Texto14", d.parentB);            // Progenitor/a B
+    text("Texto13", d.fatherName);         // Progenitor/a A
+    text("Texto14", d.motherName);         // Progenitor/a B
     text("Texto15", d.birthPlace);         // Lugar de nacimiento
     text("Texto16", d.birthProvince);      // Provincia de nacimiento
     text("Texto17", d.birthCountry);       // País de nacimiento
@@ -48,15 +48,15 @@ window.FORMS.ta1 = {
     text("Texto19", d.nationality);
     text("Texto20", d.maidenName);
 
-    // 1.8 Address
+    // 1.8 Address (the form's boxes hold at most 3 characters each)
     text("Texto21", d.streetType);
     text("Texto22", d.streetName);
-    text("Texto23", d.block);
-    text("Texto24", d.number);
-    text("Texto25", d.bis);
-    text("Texto26", d.stair);
-    text("Texto27", d.floor);
-    text("Texto28", d.door);
+    text("Texto23", d.block.slice(0, 3));
+    text("Texto24", d.number.slice(0, 3));
+    text("Texto25", d.bis.slice(0, 3));
+    text("Texto26", d.stair.slice(0, 3));
+    text("Texto27", d.floor.slice(0, 3));
+    text("Texto28", d.door.slice(0, 3));
     text("Texto29", d.postcode);
     text("Texto30", d.municipality);
     text("Texto31", d.province);
@@ -71,10 +71,10 @@ window.FORMS.ta1 = {
 
     // Documents handed in with the request
     check("Casilla de verificación40");
-    text("Texto41", COPY_OF[d.docType] || "DOCUMENTO IDENTIFICATIVO");
-    if (d.nie && d.docType !== "nie") {
+    text("Texto41", useNie ? "TARJETA / CERTIFICADO NIE" : "PASAPORTE");
+    if (useNie && d.passportNumber) {
       check("Casilla de verificación42");
-      text("Texto43", "CERTIFICADO NIE");
+      text("Texto43", "PASAPORTE");
     }
 
     // 3. Notifications go to the applicant's address
@@ -94,16 +94,12 @@ window.FORMS.ta1 = {
       ["Texto79", "Texto81", "Casilla de verificación82", "Casilla de verificación83"],
     ]) {
       text(nameField, fullName);
-      text(docField, d.docNumber);
+      text(docField, docNumber);
       check(d.ta1Request === "0" ? affBox : numBox);
     }
-  },
-};
 
-const COPY_OF = {
-  passport: "PASAPORTE",
-  nie: "TARJETA DE EXTRANJERO",
-  dni: "DNI",
+    form.updateFieldAppearances();
+  },
 };
 
 // This PDF's radio buttons all share the export value "Yes" and are told apart
@@ -118,10 +114,4 @@ function selectRadio(form, name, state) {
     const on = widget.getOnValue();
     widget.setAppearanceState(on === chosen ? on : PDFName.of("Off"));
   }
-}
-
-function todaySpanish() {
-  const now = new Date();
-  const pad = (n) => String(n).padStart(2, "0");
-  return `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`;
 }
