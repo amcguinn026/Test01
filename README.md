@@ -26,6 +26,7 @@ Everything runs in the browser. Answers are never sent to a server. The optional
 - `vendor/pdf-lib.min.js`: pdf-lib 1.17.1 (MIT licence)
 - `vendor/fonts/`: Fraunces, DM Sans and DM Mono, self-hosted so no visitor data goes to a font service (SIL Open Font License)
 - `css/themes.css`: the site's colours and fonts, in one place
+- `assets/`: the Mudando logo (`logo-mark.svg`) and browser and phone icons
 
 ## Run it locally
 
